@@ -4,23 +4,32 @@ using UnityEngine;
 public class SolvingManager : MonoBehaviour {
     public LevelManager manager;
 
-    public TunnelPlacer placer;
-    public TunnelBreaker breaker;
+    // Tunnel Editing
+    public TunnelPlacer tunnelP;
+    public TunnelBreaker tunnelB;
 
-    public bool tunneling {
-        get => placementMode;
+    public AntPlacer antP;
+
+    public PlacementMode placementMode {
+        get => pmode;
         set {
-            placementMode = value;
-            if (value) {
-                placer.gameObject.SetActive(true);
-                breaker.gameObject.SetActive(true);
+            pmode = value;
+            if (value == PlacementMode.TUNNELS) {
+                tunnelP.gameObject.SetActive(true);
+                tunnelB.gameObject.SetActive(true);
             } else {
-                placer.gameObject.SetActive(false);
-                breaker.gameObject.SetActive(false);
+                tunnelP.gameObject.SetActive(false);
+                tunnelB.gameObject.SetActive(false);
+            }
+
+            if (value == PlacementMode.ANTS) {
+                antP.gameObject.SetActive(true);
+            } else {
+                antP.gameObject.SetActive(false);
             }
         }
     }
-    bool placementMode;
+    PlacementMode pmode;
 
     public Key.SolvingActions actions => manager.key.Solving;
 
@@ -29,6 +38,10 @@ public class SolvingManager : MonoBehaviour {
 
     void OnEnable() {
         actions.Enable();
-        tunneling = true;
+        placementMode = PlacementMode.TUNNELS;
+    }
+
+    public enum PlacementMode {
+        TUNNELS, ANTS
     }
 }
